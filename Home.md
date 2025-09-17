@@ -34,9 +34,9 @@ python paleae.py
 
 ## Support
 
-- **Issues**: Report bugs and request features on [[GitHub Issues](https://github.com/PaulTiffany/paleae/issues)](https://github.com/PaulTiffany/paleae/issues)
-- **Discussions**: Ask questions in [[GitHub Discussions](https://github.com/PaulTiffany/paleae/discussions)](https://github.com/PaulTiffany/paleae/discussions)
-- **Website**: Visit [[paleae.com](https://paleae.com/)](https://paleae.com) for the latest information
+- **Issues**: Report bugs and request features on [[GitHub Issues]](https://github.com/PaulTiffany/paleae/issues)
+- **Discussions**: Ask questions in [[GitHub Discussions]](https://github.com/PaulTiffany/paleae/discussions)
+- **Website**: Visit [[paleae.com]](https://paleae.com) for the latest information
 
 ---
 
