@@ -1,8 +1,8 @@
 # Integration Guide
 
-This guide addresses how Paleae complements existing tools in your development workflow. Rather than replacing your current tools, Paleae is designed to enhance them by providing AI-ready snapshots of your codebase, as outlined in our [Philosophy](Philosophy.md).
+This guide addresses how Paleae complements existing tools in your development workflow. Rather than replacing your current tools, Paleae is designed to enhance them by providing AI-ready snapshots of your codebase, as outlined in our [Philosophy](Philosophy).
 
-[< Back to Wiki Home](Home.md)
+[< Back to Wiki Home](Home)
 
 ## Table of Contents
 
@@ -20,13 +20,13 @@ This guide addresses how Paleae complements existing tools in your development w
 ### Git, Mercurial, SVN
 
 - **What they do:** Track changes, manage branches, enable collaboration.
-- **What Paleae adds:** Creates point-in-time, [AI-ready snapshots](Output-Format.md) of your codebase.
+- **What Paleae adds:** Creates point-in-time, [AI-ready snapshots](Output-Format) of your codebase.
 
 #### Integration Strategy
 
 Use Git hooks to automatically generate a snapshot on each commit. This enables you to analyze changes with AI over time without needing to teach the AI about Git internals.
 
-See the [Advanced Usage](Advanced-Usage.md) guide for hook examples.
+See the [Advanced Usage](Advanced-Usage) guide for hook examples.
 
 ---
 
@@ -35,7 +35,7 @@ See the [Advanced Usage](Advanced-Usage.md) guide for hook examples.
 ### zip, tar, 7z
 
 - **What they do:** Compress and bundle files for storage or transfer.
-- **What Paleae adds:** [Filters content](Configuration.md) and adds [structured metadata](Output-Format.md) for analysis.
+- **What Paleae adds:** [Filters content](Configuration) and adds [structured metadata](Output-Format) for analysis.
 
 #### Integration Strategy
 
@@ -79,11 +79,11 @@ Combine the metrics from `tokei` or `cloc` with a Paleae snapshot to give an AI 
 ### VS Code, JetBrains, GitHub Copilot
 
 - **What they do:** Provide AI assistance within the development environment.
-- **What Paleae adds:** Provides vendor-neutral, reproducible, and highly [customizable context](Configuration.md) that can be used with any local or remote AI model.
+- **What Paleae adds:** Provides vendor-neutral, reproducible, and highly [customizable context](Configuration) that can be used with any local or remote AI model.
 
 #### Integration Strategy
 
-Instead of relying on the IDE's automatic (and often opaque) context, use Paleae to generate a precise snapshot for a specific task. This ensures that you, the developer, have full control over the context provided to the AI, a core tenet of the project's [Philosophy](Philosophy.md).
+Instead of relying on the IDE's automatic (and often opaque) context, use Paleae to generate a precise snapshot for a specific task. This ensures that you, the developer, have full control over the context provided to the AI, a core tenet of the project's [Philosophy](Philosophy).
 
 ---
 
@@ -96,9 +96,9 @@ Instead of relying on the IDE's automatic (and often opaque) context, use Paleae
 
 #### Integration Strategy
 
-Add a step in your CI pipeline to generate a snapshot using the [`--profile ai_optimized`](Configuration.md). This snapshot can then be passed to a security scanner, a code reviewer AI, or archived as a build artifact.
+Add a step in your CI pipeline to generate a snapshot using the [`--profile ai_optimized`](Configuration). This snapshot can then be passed to a security scanner, a code reviewer AI, or archived as a build artifact.
 
-See the [Advanced Usage](Advanced-Usage.md) guide for a complete GitHub Actions example.
+See the [Advanced Usage](Advanced-Usage) guide for a complete GitHub Actions example.
 
 ---
-[Home](Home.md) | [Getting Started](Getting-Started.md) | [Usage Guide](Usage-Guide.md) | [Configuration](Configuration.md)
+[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [Configuration](Configuration)

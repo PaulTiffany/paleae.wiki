@@ -53,14 +53,14 @@ Congratulations, you've created your first snapshot!
 
 ## What's Next?
 
-- **[Usage Guide](Usage-Guide.md)**: Learn about all the available command-line options.
-- **[Configuration](Configuration.md)**: Discover how to use a `.paleaeignore` file to control which files are included.
-- **[Advanced Usage](Advanced-Usage.md)**: See how to use profiles and other features for specialized workflows.
+- **[Usage Guide](Usage-Guide)**: Learn about all the available command-line options.
+- **[Configuration](Configuration)**: Discover how to use a `.paleaeignore` file to control which files are included.
+- **[Advanced Usage](Advanced-Usage)**: See how to use profiles and other features for specialized workflows.
 
 ## Getting Help
 
 - Run `python paleae.py --help` for command-line options.
-- Check the [Troubleshooting](Troubleshooting.md) guide for common issues.
+- Check the [Troubleshooting](Troubleshooting) guide for common issues.
 
 ---
-[Home](Home.md) | [Usage Guide](Usage-Guide.md) | [Configuration](Configuration.md) | [API Reference](API-Reference.md)
+[Home](Home) | [Usage Guide](Usage-Guide) | [Configuration](Configuration) | [API Reference](API-Reference)

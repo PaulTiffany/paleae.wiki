@@ -2,7 +2,7 @@
 
 This guide covers all command-line options for Paleae.
 
-[< Back to Wiki Home](Home.md)
+[< Back to Wiki Home](Home)
 
 ## Command Syntax
 ```bash
@@ -13,17 +13,17 @@ python paleae.py [directory] [options]
 
 - **`directory`**: The directory to snapshot. Defaults to the current directory.
 - **`-o, --out`**: Specify the output file name. Defaults to `repo_snapshot.json`.
-- **`-f, --format`**: The output format. Can be `json` (default) or `jsonl`. See the [Output Format](Output-Format.md) guide for details on the structure.
+- **`-f, --format`**: The output format. Can be `json` (default) or `jsonl`. See the [Output Format](Output-Format) guide for details on the structure.
 
 ## Filtering Options
 
-- **`--profile`**: Use a built-in filtering profile. See the [Configuration](Configuration.md) guide for a full explanation of profiles.
+- **`--profile`**: Use a built-in filtering profile. See the [Configuration](Configuration) guide for a full explanation of profiles.
   - `minimal`: Includes most text files but skips common artifacts.
   - `ai_optimized`: Focuses on source code and key documentation for AI analysis.
 - **`--include`**: A regex pattern to **include** files. Can be used multiple times.
 - **`--exclude`**: A regex pattern to **exclude** files. Can be used multiple times.
 
-For a detailed guide on how these filters work together, see the [Configuration](Configuration.md) page.
+For a detailed guide on how these filters work together, see the [Configuration](Configuration) page.
 
 ## Common Workflows
 
@@ -40,10 +40,10 @@ python paleae.py --include "\.(md|rst|toml|yaml)$" -o docs_and_config.json
 ```
 
 ### Large Repositories
-Use JSONL format and selective filtering for better performance on large codebases, as discussed in [Advanced Usage](Advanced-Usage.md).
+Use JSONL format and selective filtering for better performance on large codebases, as discussed in [Advanced Usage](Advanced-Usage).
 ```bash
 python paleae.py -f jsonl --include "^src/core/" -o large_repo_core.jsonl
 ```
 
 ---
-[Home](Home.md) | [Getting Started](Getting-Started.md) | [Configuration](Configuration.md) | [API Reference](API-Reference.md)
+[Home](Home) | [Getting Started](Getting-Started) | [Configuration](Configuration) | [API Reference](API-Reference)

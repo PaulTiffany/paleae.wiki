@@ -52,7 +52,7 @@ You can force-include a file that would otherwise be ignored by prefixing the pa
 
 ## Command-Line Profiles
 
-Profiles are quick ways to apply a smart set of filtering rules, passed via the `--profile` flag in the [Usage Guide](Usage-Guide.md).
+Profiles are quick ways to apply a smart set of filtering rules, passed via the `--profile` flag in the [Usage Guide](Usage-Guide).
 
 `--profile minimal` (Default)
 - **What it does**: Includes most text files but excludes common patterns like `.git/`, `__pycache__/`, `node_modules/`, and build artifacts.
@@ -66,7 +66,7 @@ Profiles are quick ways to apply a smart set of filtering rules, passed via the 
 
 ## Custom Regex Patterns
 
-For maximum control, you can provide your own regex patterns on the command line. See the [Usage Guide](Usage-Guide.md) for command-line examples.
+For maximum control, you can provide your own regex patterns on the command line. See the [Usage Guide](Usage-Guide) for command-line examples.
 
 `--include <REGEX>`
 - **Description**: Only include files whose paths match the regex. Can be used multiple times.
@@ -114,4 +114,4 @@ graph TD
 5.  **`--include` / Profile Patterns**: Finally, if `--include` patterns are provided, only files that have survived the exclusion steps *and* match an include pattern are kept. If no `--include` patterns are given, the active profile's include rules are used instead.
 
 ---
-[Home](Home.md) | [Getting Started](Getting-Started.md) | [Usage Guide](Usage-Guide.md) | [API Reference](API-Reference.md)
+[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [API Reference](API-Reference)

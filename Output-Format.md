@@ -21,7 +21,7 @@ Line-delimited JSON, with one object per line.
 {"type":"file","path":"src/main.py",...}
 {"type":"file","path":"README.md",...}
 ```
-**Best for**: Large repositories, streaming processing, and memory efficiency. See [Advanced Usage](Advanced-Usage.md) for examples.
+**Best for**: Large repositories, streaming processing, and memory efficiency. See [Advanced Usage](Advanced-Usage) for examples.
 
 ---
 
@@ -33,7 +33,7 @@ Line-delimited JSON, with one object per line.
 | `version` | string | The version of Paleae used. |
 | `timestamp` | string | ISO 8601 UTC timestamp of generation. |
 | `root_directory` | string | Absolute path to the scanned directory. |
-| `ignore_file` | object | Information about the `.paleaeignore` file. See [Configuration](Configuration.md). |
+| `ignore_file` | object | Information about the `.paleaeignore` file. See [Configuration](Configuration). |
 | `summary` | object | Aggregate statistics for the snapshot. |
 
 ---
@@ -53,7 +53,7 @@ Line-delimited JSON, with one object per line.
 - Paths are relative to the repository root (e.g., `src/main.py`).
 
 ### Hash Verification
-The SHA-256 hash allows you to verify content integrity and detect changes between snapshots, as mentioned in the [FAQ](FAQ.md).
+The SHA-256 hash allows you to verify content integrity and detect changes between snapshots, as mentioned in the [FAQ](FAQ).
 
 ---
-[Home](Home.md) | [Getting Started](Getting-Started.md) | [Usage Guide](Usage-Guide.md) | [Configuration](Configuration.md)
+[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [Configuration](Configuration)

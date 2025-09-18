@@ -6,12 +6,12 @@ This wiki provides comprehensive documentation for Paleae's features, configurat
 
 ## Quick Navigation
 
-- [Getting Started](Getting-Started.md) - Installation and your first snapshot.
-- [Usage Guide](Usage-Guide.md) - All command-line options and examples.
-- [Configuration](Configuration.md) - Using `.paleaeignore` and profiles to customize your snapshot.
-- [Output Format](Output-Format.md) - A detailed look at the JSON/JSONL structure.
-- [Philosophy](Philosophy.md) - The design principles and vision behind the project.
-- [API Reference](API-Reference.md) - For programmatic usage.
+- [Getting Started](Getting-Started) - Installation and your first snapshot.
+- [Usage Guide](Usage-Guide) - All command-line options and examples.
+- [Configuration](Configuration) - Using `.paleaeignore` and profiles to customize your snapshot.
+- [Output Format](Output-Format) - A detailed look at the JSON/JSONL structure.
+- [Philosophy](Philosophy) - The design principles and vision behind the project.
+- [API Reference](API-Reference) - For programmatic usage.
 
 ---
 

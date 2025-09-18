@@ -2,16 +2,16 @@
 
 This document provides an overview of Paleae's programmatic interface for developers who want to extend or integrate it.
 
-[< Back to Wiki Home](Home.md)
+[< Back to Wiki Home](Home)
 
 ## Programmatic Usage
 Paleae is a single-file module that can be imported directly. This allows you to integrate its file collection and snapshot generation capabilities into your own Python scripts.
 
 ### Core Functions
 
-- **`collect_files()`**: The core function for gathering file paths. It uses the same powerful filtering logic as the CLI, accepting compiled regex patterns for includes, excludes, and ignore rules. See the [Configuration](Configuration.md) guide for more on filtering patterns.
+- **`collect_files()`**: The core function for gathering file paths. It uses the same powerful filtering logic as the CLI, accepting compiled regex patterns for includes, excludes, and ignore rules. See the [Configuration](Configuration) guide for more on filtering patterns.
 
-- **`build_snapshot()`**: Takes a list of file paths and constructs the main snapshot dictionary, including the `meta` and `files` sections. The structure of this dictionary is detailed in the [Output Format](Output-Format.md) guide.
+- **`build_snapshot()`**: Takes a list of file paths and constructs the main snapshot dictionary, including the `meta` and `files` sections. The structure of this dictionary is detailed in the [Output Format](Output-Format) guide.
 
 - **`write_output()`**: Writes the snapshot dictionary to a file in either `json` or `jsonl` format.
 
@@ -48,7 +48,7 @@ if __name__ == "__main__":
     create_custom_snapshot()
 ```
 
-For more complex examples, such as integrating with Git or creating custom reports, see the [Advanced Usage](Advanced-Usage.md) guide.
+For more complex examples, such as integrating with Git or creating custom reports, see the [Advanced Usage](Advanced-Usage) guide.
 
 ---
-[Home](Home.md) | [Getting Started](Getting-Started.md) | [Usage Guide](Usage-Guide.md) | [Configuration](Configuration.md)
+[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [Configuration](Configuration)
