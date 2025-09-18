@@ -1,43 +1,66 @@
-# Paleae Wiki
+# Welcome to the Paleae Wiki
 
-Welcome to the Paleae documentation wiki! Paleae is a single-file, zero-dependency tool that creates structured JSON/JSONL snapshots of your codebase optimized for AI analysis.
+Paleae is a single-file, zero-dependency Python tool that creates structured JSON/JSONL snapshots of your codebase. It's designed to be the simplest, most reliable way to package a repository for analysis by Large Language Models (LLMs) and other automated tools.
+
+This wiki provides comprehensive documentation for Paleae's features, configuration, and use cases.
 
 ## Quick Navigation
 
-- **[[Getting Started](https://github.com/PaulTiffany/paleae/wiki/Getting-Started)]** - Installation and first steps
-- **[[Usage Guide](https://github.com/PaulTiffany/paleae/wiki/Usage-Guide)]** - Command-line options and examples  
-- **[[Configuration](https://github.com/PaulTiffany/paleae/wiki/Configuration)]** - `.paleaeignore` setup and profiles
-- **[[Output Format](https://github.com/PaulTiffany/paleae/wiki/Output-Format)]** - Understanding JSON/JSONL structure
-- **[[Advanced Usage](https://github.com/PaulTiffany/paleae/wiki/Advanced-Usage)]** - Power user features and workflows
-- **[[Troubleshooting](https://github.com/PaulTiffany/paleae/wiki/Troubleshooting)]** - Common issues and solutions
-- **[[API Reference](https://github.com/PaulTiffany/paleae/wiki/API-Reference)]** - Function documentation for developers
-- **[[Contributing](https://github.com/PaulTiffany/paleae/wiki/Contributing)]** - Development setup and guidelines
-- **[[Philosophy](https://github.com/PaulTiffany/paleae/wiki/Philosophy)]** - Design principles and project vision
+- [Getting Started](Getting-Started.md) - Installation and your first snapshot.
+- [Usage Guide](Usage-Guide.md) - All command-line options and examples.
+- [Configuration](Configuration.md) - Using `.paleaeignore` and profiles to customize your snapshot.
+- [Output Format](Output-Format.md) - A detailed look at the JSON/JSONL structure.
+- [Philosophy](Philosophy.md) - The design principles and vision behind the project.
+- [API Reference](API-Reference.md) - For programmatic usage.
+
+---
 
 ## Key Features
 
-- **Single File**: Drop `paleae.py` anywhere and run - no dependencies
-- **Local-First**: Your code never leaves your machine during scanning
-- **AI-Optimized**: Clean JSON/JSONL output with metadata and token estimates
-- **Configurable**: Powerful filtering with `.paleaeignore` and regex patterns
-- **Reliable**: 100% test coverage, deterministic output, SHA-256 hashes
+- **Single File, Zero Dependencies**: `paleae.py` is a self-contained script. Drop it into any project and run it with a standard Python 3 interpreter.
+- **Local-First and Private**: Paleae runs entirely on your machine. It makes no network calls and sends no telemetry. Your code remains private, always.
+- **AI-Optimized Output**: The output is clean, structured JSON or JSONL, designed for easy parsing by AI models.
+- **Powerful Filtering**: Customize your snapshots with a `.paleaeignore` file that uses familiar `.gitignore` syntax, including negations (`!`).
+- **Reliable and Deterministic**: With a comprehensive test suite, Paleae provides predictable, deterministic output.
+
+---
 
 ## Quick Example
 
+Run Paleae in your project directory:
 ```bash
-# Download and run
+# Download the script
 curl -fsSL https://raw.githubusercontent.com/PaulTiffany/paleae/main/paleae.py -o paleae.py
-python paleae.py
 
-# Creates repo_snapshot.json with your codebase structure
+# Run it
+python3 paleae.py
+```
+
+This creates a `repo_snapshot.json` file that looks like this (simplified):
+```json
+{
+  "meta": {
+    "tool": "paleae",
+    "version": "1.2.0",
+    "summary": {
+      "total_files": 5,
+      "estimated_tokens": 2560
+    }
+  },
+  "files": [
+    {
+      "path": "src/main.py",
+      "content": "def hello():\n    print(\"Hello, World!\")\n",
+      "sha256": "..."
+    }
+  ]
+}
 ```
 
 ## Support
 
-- **Issues**: Report bugs and request features on [[GitHub Issues]](https://github.com/PaulTiffany/paleae/issues)
-- **Discussions**: Ask questions in [[GitHub Discussions]](https://github.com/PaulTiffany/paleae/discussions)
-- **Website**: Visit [[paleae.com]](https://paleae.com) for the latest information
+- Report bugs and request features on [GitHub Issues](https://github.com/PaulTiffany/paleae/issues).
+- Ask questions and share ideas in [GitHub Discussions](https://github.com/PaulTiffany/paleae/discussions).
 
 ---
-
 *Paleae separates the grain from the chaff in your codebase, creating clean snapshots for AI analysis.*

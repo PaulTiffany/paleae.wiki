@@ -1,322 +1,117 @@
 # Configuration
 
-Paleae provides flexible configuration options to control which files are included in your snapshots.
+Paleae uses a powerful filtering system to give you precise control over your snapshots. This guide covers the `.paleaeignore` file, command-line profiles, and custom regex patterns.
 
-## .paleaeignore File
+## Table of Contents
+- [Quick Reference](#quick-reference)
+- [The .paleaeignore File](#the-paleaeignore-file)
+- [Command-Line Profiles](#command-line-profiles)
+- [Custom Regex Patterns](#custom-regex-patterns)
+- [Filter Priority](#filter-priority)
 
-The `.paleaeignore` file works similarly to `.gitignore` but with additional features for fine-grained control.
+---
 
-### Basic Syntax
+## Quick Reference
 
-Create a `.paleaeignore` file in your project root:
+| Method | How it Works | Best For |
+| :--- | :--- | :--- |
+| **Profiles** | Broad, predefined sets of rules (`minimal`, `ai_optimized`). | Quick, common use cases. |
+| **`.paleaeignore`** | A file in your repo with `.gitignore`-style rules. | Project-specific, version-controlled ignore rules. |
+| **`--include/--exclude`** | Command-line regex for one-off, specific filtering. | Dynamic or temporary filtering needs. |
 
+---
+
+## The .paleaeignore File
+
+For project-specific rules that you want to save and version control, create a `.paleaeignore` file in your root directory. The syntax is the same as `.gitignore`.
+
+### Basic Exclusions
+Each line specifies a pattern to exclude.
 ```
-# Comments start with #
-
-# Ignore specific files
-config.secret
+# Comments are ignored
 *.log
-
-# Ignore directories
 build/
 dist/
-__pycache__/
-
-# Ignore patterns
-temp_*
 *.tmp
 ```
 
-### Negation with !
-
-Use `!` to force-include files that would otherwise be excluded:
-
-```
-# Ignore all log files
-*.log
-
-# But keep the important ones
-!access.log
-!error.log
-!important.log
-
-# Ignore entire directories
-docs/
-
-# But keep specific documentation
-!docs/API.md
-!docs/README.md
-```
-
-### Pattern Examples
+### Negation (Force Include)
+You can force-include a file that would otherwise be ignored by prefixing the pattern with `!`. This is useful for making exceptions to broad rules.
 
 ```
-# Extension-based exclusions
-*.pyc
-*.pyo
-*.pyd
-*.so
-*.egg
-*.whl
+# Ignore all config files...
+*.toml
+*.json
 
-# Directory patterns
-node_modules/
-.git/
-.svn/
-__pycache__/
-.pytest_cache/
-
-# Specific paths
-build/lib/
-dist/wheelhouse/
-.coverage
-htmlcov/
-
-# Wildcards
-temp_*
-backup_*.sql
-test_data_[0-9]*.json
-
-# Complex patterns
-**/logs/*.log
-src/**/test_*.py
+# ...but always include these critical ones.
+!pyproject.toml
+!package.json
 ```
 
-### Negation Priority
-
-Negation patterns (`!`) override any exclusion:
-
-```
-# This configuration:
-*.log          # Excludes all .log files
-!important.log # But includes important.log
-
-# Results in: all .log files ignored except important.log
-```
+---
 
 ## Command-Line Profiles
 
-Paleae includes built-in profiles for common use cases.
+Profiles are quick ways to apply a smart set of filtering rules, passed via the `--profile` flag in the [Usage Guide](Usage-Guide.md).
 
-### Minimal Profile (Default)
+`--profile minimal` (Default)
+- **What it does**: Includes most text files but excludes common patterns like `.git/`, `__pycache__/`, `node_modules/`, and build artifacts.
+- **Use it for**: General-purpose snapshots, backups, or when you want a comprehensive view of the project.
 
-Includes most text files, skips common build artifacts:
+`--profile ai_optimized`
+- **What it does**: A stricter profile that focuses on core source code (`src/`, `tests/`) and essential project metadata (`pyproject.toml`, `README.md`).
+- **Use it for**: Creating clean, focused snapshots specifically for analysis by an AI or LLM.
 
-```bash
-python paleae.py --profile minimal
+---
+
+## Custom Regex Patterns
+
+For maximum control, you can provide your own regex patterns on the command line. See the [Usage Guide](Usage-Guide.md) for command-line examples.
+
+`--include <REGEX>`
+- **Description**: Only include files whose paths match the regex. Can be used multiple times.
+- **Example**: To snapshot only your `pyproject.toml` and files in the `src` directory:
+  ```bash
+  python3 paleae.py --include "^pyproject\.toml$" --include "^src/"
+  ```
+
+`--exclude <REGEX>`
+- **Description**: Exclude any files whose paths match the regex.
+- **Example**: To exclude all test files and any files in a `data` directory:
+  ```bash
+  python3 paleae.py --exclude "_test\.py$" --exclude "^data/"
+  ```
+
+---
+
+## Filter Priority
+
+Paleae applies filters in a specific, layered order. This diagram shows how files flow through the process, with each step filtering the set of files from the previous one.
+
+```mermaid
+graph TD
+    A[All Project Files] --> F1;
+    subgraph Filtering Pipeline
+        direction TB
+        F1(1. Default Exclusions) --> F2(2. --exclude Patterns);
+        F2 --> F3(3. .paleaeignore Patterns);
+        F3 --> F4(4. .paleaeignore Negations !);
+        F4 --> F5(5. --include / Profile Patterns);
+    end
+    F5 --> B[Files in Snapshot];
+
+    style F1 fill:#ffe4e1,stroke:#333
+    style F2 fill:#ffe4e1,stroke:#333
+    style F3 fill:#ffe4e1,stroke:#333
+    style F4 fill:#e6e6fa,stroke:#333
+    style F5 fill:#d4edda,stroke:#333
 ```
 
-**Includes:** All text files except those in `DEFAULT_SKIP` patterns  
-**Excludes:** `.git/`, `__pycache__/`, `node_modules/`, `build/`, `dist/`, etc.
+1.  **Default Exclusions**: The built-in patterns (like `.git/`) are applied first to remove common noise.
+2.  **`--exclude` Patterns**: Your custom command-line exclusions are applied next.
+3.  **`.paleaeignore` Patterns**: All exclusion patterns from your `.paleaeignore` file are applied.
+4.  **`.paleaeignore` Negations**: Any `!` patterns in your `.paleaeignore` file are applied, overriding any previous exclusions to bring files back into consideration.
+5.  **`--include` / Profile Patterns**: Finally, if `--include` patterns are provided, only files that have survived the exclusion steps *and* match an include pattern are kept. If no `--include` patterns are given, the active profile's include rules are used instead.
 
-### AI-Optimized Profile
-
-Focuses on source code and essential documentation:
-
-```bash
-python paleae.py --profile ai_optimized
-```
-
-**Includes:**
-- `src/` directory contents
-- `tests/` directory contents  
-- `pyproject.toml`
-- `README.md` or `README.rst`
-- `ROADMAP.md`, `CHANGELOG.md`
-
-**Excludes:**
-- Everything in minimal profile exclusions
-- `docs/` directory
-
-## Custom Patterns
-
-Use `--include` and `--exclude` for fine-grained control.
-
-### Include Patterns
-
-```bash
-# Include only Python files
-python paleae.py --include "\.py$"
-
-# Include specific directories
-python paleae.py --include "^(src|lib|tests)/"
-
-# Multiple include patterns
-python paleae.py --include "\.py$" --include "\.md$" --include "^config/"
-```
-
-### Exclude Patterns  
-
-```bash
-# Exclude test files
-python paleae.py --exclude "test_.*\.py$"
-
-# Exclude multiple patterns
-python paleae.py --exclude "deprecated/" --exclude "legacy/"
-
-# Complex exclusions
-python paleae.py --exclude "(test|spec)_.*\.(py|js)$"
-```
-
-### Combining Profiles and Custom Patterns
-
-```bash
-# Start with ai_optimized, add documentation
-python paleae.py --profile ai_optimized --include "^docs/API/"
-
-# Start with minimal, exclude more aggressively  
-python paleae.py --profile minimal --exclude "example" --exclude "demo"
-```
-
-## Regex Pattern Guide
-
-Paleae uses Python regex for `--include` and `--exclude` patterns.
-
-### Common Patterns
-
-```regex
-# File extensions
-\.py$           # Python files
-\.(js|ts)$      # JavaScript or TypeScript
-\.(md|rst)$     # Documentation files
-
-# Directory matching
-^src/           # Files in src/ directory
-^(src|lib)/     # Files in src/ or lib/
-/tests?/        # Contains 'test' or 'tests' directory
-
-# Filename patterns
-test_.*\.py$    # Test files (test_*.py)
-.*_test\.py$    # Test files (*_test.py)
-(test|spec)_    # Files starting with test_ or spec_
-
-# Complex combinations
-^src/.*\.py$    # Python files only in src/
-^(?!test_).*\.py$ # Python files NOT starting with test_
-```
-
-### Anchoring
-
-- `^` - Start of path
-- `$` - End of path
-- No anchors - Match anywhere in path
-
-```bash
-# These are different:
---include "src"      # Matches paths containing "src"
---include "^src"     # Matches paths starting with "src"  
---include "src$"     # Matches paths ending with "src"
---include "^src$"    # Matches exactly "src"
-```
-
-## Configuration Priority
-
-Paleae applies filters in this order:
-
-1. **Default exclusions** (`.git/`, `__pycache__/`, etc.)
-2. **CLI exclude patterns** (`--exclude`)
-3. **`.paleaeignore` positive patterns** (exclude matching files)
-4. **`.paleaeignore` negation patterns** (`!`, force include)
-5. **CLI include patterns** (`--include`)
-6. **Profile include patterns** (if no CLI includes specified)
-
-### Example Priority Flow
-
-Given this configuration:
-```bash
-# .paleaeignore contains:
-*.log
-!important.log
-
-# Command:
-python paleae.py --exclude "temp" --include "^src/"
-```
-
-Processing order:
-1. Exclude `.git/`, `__pycache__/`, etc. (defaults)
-2. Exclude paths containing "temp" (CLI)
-3. Exclude `*.log` files (paleaeignore)
-4. Include `important.log` (negation overrides exclusion)
-5. Only include paths starting with "src/" (CLI include)
-
-## Best Practices
-
-### For AI Analysis
-
-```
-# .paleaeignore for AI-focused snapshots
-# Exclude generated/compiled files
-*.pyc
-*.pyo
-*.so
-__pycache__/
-build/
-dist/
-
-# Exclude large data files
-*.csv
-*.json
-data/
-datasets/
-
-# Exclude dependencies
-node_modules/
-venv/
-.venv/
-
-# But keep essential configs
-!pyproject.toml
-!package.json
-!requirements.txt
-```
-
-### For Documentation
-
-```bash
-# Focus on documentation and source
-python paleae.py --include "(\.md$|\.rst$|^src/|^docs/)"
-```
-
-### For Code Review
-
-```bash
-# Only source files, exclude tests and examples
-python paleae.py --include "^src/.*\.py$" --exclude "test" --exclude "example"
-```
-
-## Troubleshooting Configuration
-
-### Debug Pattern Matching
-
-Use verbose regex testing:
-
-```python
-import re
-pattern = re.compile(r"^src/.*\.py$")
-test_path = "src/main.py"
-print(pattern.search(test_path))  # Should match
-```
-
-### Check .paleaeignore Parsing
-
-Look at the metadata in your snapshot:
-
-```json
-{
-  "meta": {
-    "ignore_file": {
-      "file": ".paleaeignore",
-      "present": true,
-      "patterns": 5,
-      "negations": 2
-    }
-  }
-}
-```
-
-### Common Issues
-
-1. **No files found**: Include patterns may be too restrictive
-2. **Too many files**: Exclude patterns may be too permissive  
-3. **Unexpected inclusions**: Check negation patterns in `.paleaeignore`
-4. **Regex errors**: Validate patterns with Python's `re.compile()`
+---
+[Home](Home.md) | [Getting Started](Getting-Started.md) | [Usage Guide](Usage-Guide.md) | [API Reference](API-Reference.md)
