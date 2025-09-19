@@ -1,70 +1,41 @@
-# Frequently Asked Questions
+# Paleae Frequently Asked Questions (FAQ)
 
-Common questions and answers about Paleae usage, capabilities, and best practices.
+Common questions and answers about using Paleae to create Python code snapshots for AI analysis and LLM context management.
 
 ## General
 
-### What is Paleae?
-Paleae is a single-file, zero-dependency Python tool that creates structured snapshots of your codebase in JSON or JSONL format. It's designed for AI analysis workflows, helping you prepare code for LLM processing.
+### What is Paleae used for?
+Paleae is a single-file, zero-dependency Python tool that creates structured JSON or JSONL snapshots of a codebase. Its main use is to prepare code for analysis by Large Language Models (LLMs) by creating a clean, context-rich representation of a repository.
 
-### How is it different from other tools?
-Paleae focuses on **preparation**, not analysis. Its key differentiators are:
-- **Single file**: No dependencies, easy to distribute.
-- **Local-only**: Your code never leaves your machine.
-- **AI-optimized**: The output is designed for LLM consumption. See the [Output Format](Output-Format) guide for details.
-- **Deterministic**: Same input produces identical output, which is explained in the [Philosophy](Philosophy).
+### How is Paleae different from `zip` or `tar`?
+While tools like `zip` just archive files, Paleae is designed to intelligently prepare your code for analysis. It filters out irrelevant files, includes essential metadata, and produces a clean, machine-readable [JSON or JSONL output](Output-Format) perfect for scripting and AI context windows.
 
 ## Installation
 
-### Do I need to install anything?
-No. Just download `paleae.py` and run it with Python 3.9+. For detailed instructions, see the [Getting Started](Getting-Started) guide.
-```bash
-curl -fsSL https://raw.githubusercontent.com/PaulTiffany/paleae/main/paleae.py -o paleae.py
-python3 paleae.py
-```
+### How do I install Paleae?
+There is no installation. Paleae is a single Python file. For a complete walkthrough, see the [Getting Started](Getting-Started) guide.
 
 ## Usage
 
-### What files does Paleae include by default?
-Paleae includes text files and excludes binary files, files > 10MB, common build artifacts (`.git/`, `__pycache__/`, etc.), and files matching `.paleaeignore` patterns. See the [Configuration](Configuration) page for a complete list.
+### How can I control which files are in the snapshot?
+Paleae offers powerful filtering options. You can use a `.paleaeignore` file for project-specific rules or use command-line flags like `--include` and `--exclude` for ad-hoc filtering. Both methods are covered in the [Configuration guide](Configuration).
 
-### How do I exclude specific files?
-Create a `.paleaeignore` file in your project root or use the `--exclude` flag. Both methods are covered in the [Configuration](Configuration) guide.
-```bash
-# Exclude test files via command-line
-python paleae.py --exclude "test_.*\.py$"
-```
+### What is the difference between JSON and JSONL output?
+- **JSON**: A single, human-readable file. Best for smaller projects.
+- **JSONL**: A stream of JSON objects, one per line. Best for very large projects as it is more memory-efficient.
 
-### What's the difference between JSON and JSONL output?
-- **JSON**: A single object. Easier to inspect, good for smaller repos.
-- **JSONL**: One JSON object per line. Streams better, more memory-efficient for large repos.
+See the [Output Format documentation](Output-Format) for a detailed comparison.
 
-Both are detailed in the [Output Format](Output-Format) documentation.
-
-### How accurate are the token estimates?
-They are **rough approximations** using a 4-character heuristic. They are useful for planning and filtering but not for precise counts. This is also discussed in the [Output Format](Output-Format) guide.
+### How can I manage the snapshot size for an LLM context window?
+The estimated token count in the metadata helps you gauge the size. For practical examples of how to reduce the snapshot size to fit a specific token budget, see the recipes in our [Cookbook](Cookbook).
 
 ## Technical
 
-### Why does Paleae skip some text files?
-Common reasons include:
-1.  **File is too large** (>10MB).
-2.  **Binary detection**: Contains null bytes or isn't valid UTF-8.
-3.  **Exclusion patterns**: Matches a rule in `.paleaeignore` or the command line.
+### Why are some of my files missing from the snapshot?
+This is usually due to filtering. Paleae skips files that are over 10MB, binary files, or files that match an exclusion pattern. For a full checklist, see the [Troubleshooting guide](Troubleshooting).
 
-See the [Troubleshooting](Troubleshooting) guide for more help.
-
-### Can I process repositories larger than RAM?
-Yes. Use the JSONL format, which streams output without loading the entire repository into memory. For more strategies, see the [Advanced Usage](Advanced-Usage) guide.
-```bash
-python paleae.py -f jsonl -o large_repo.jsonl
-```
-
-### How do I verify snapshot integrity?
-Every file includes a SHA-256 hash. You can validate that the content has not been corrupted by recalculating the hash, a concept covered in the [Output Format](Output-Format) documentation.
-
-### Can I use Paleae programmatically?
-Yes. Import it as a Python module. See the [API Reference](API-Reference) for complete documentation and examples.
+### Can I use Paleae as part of a script?
+Yes. Paleae can be imported as a standard Python module. The [API Reference](API-Reference) provides complete documentation for programmatic usage.
 
 ---
-[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [Configuration](Configuration)
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*

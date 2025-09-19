@@ -55,4 +55,4 @@ python paleae.py --include "($(echo $RECENT_FILES | tr ' ' '|'))" -o recent.json
 ```
 
 ---
-[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [Configuration](Configuration)
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*

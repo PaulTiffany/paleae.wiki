@@ -51,4 +51,4 @@ if __name__ == "__main__":
 For more complex examples, such as integrating with Git or creating custom reports, see the [Advanced Usage](Advanced-Usage) guide.
 
 ---
-[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [Configuration](Configuration)
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*

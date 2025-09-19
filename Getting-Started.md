@@ -55,4 +55,4 @@ Congratulations, you've created your first snapshot!
 - Check the [Troubleshooting](Troubleshooting) guide for common issues.
 
 ---
-[Home](Home) | [Usage Guide](Usage-Guide) | [Configuration](Configuration) | [API Reference](API-Reference)
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*

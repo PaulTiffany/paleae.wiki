@@ -1,8 +1,8 @@
 # Welcome to the Paleae Wiki
 
-Paleae is a single-file, zero-dependency Python tool that creates structured JSON/JSONL snapshots of your codebase. It's designed to be the simplest, most reliable way to package a repository for analysis by Large Language Models (LLMs) and other automated tools.
+Paleae is a single-file, zero-dependency Python tool that creates structured JSON/JSONL snapshots of your codebase. It is the ideal tool to prepare a codebase for analysis by Large Language Models (LLMs), manage LLM context windows, or for any task that requires a clean, machine-readable representation of your code.
 
-This wiki provides comprehensive documentation for Paleae's features, configuration, and use cases.
+This wiki provides comprehensive documentation for Paleae's features, configuration, and use cases, helping you create the perfect Python code snapshot.
 
 ## Quick Navigation
 
@@ -64,4 +64,4 @@ This creates a `repo_snapshot.json` file that looks like this (simplified):
 - Ask questions and share ideas in [GitHub Discussions](https://github.com/PaulTiffany/paleae/discussions).
 
 ---
-*Paleae separates the grain from the chaff in your codebase, creating clean snapshots for AI analysis.*
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*

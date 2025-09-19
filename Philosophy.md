@@ -17,4 +17,4 @@ The design and development of Paleae are guided by a few core principles.
 - **Minimalism over Feature Creep**: Every feature is weighed against the cost of added complexity. The goal is to do one thing and do it well: create clean, structured codebase snapshots.
 
 ---
-[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [Configuration](Configuration)
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*

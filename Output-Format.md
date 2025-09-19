@@ -56,4 +56,4 @@ Line-delimited JSON, with one object per line.
 The SHA-256 hash allows you to verify content integrity and detect changes between snapshots, as mentioned in the [FAQ](FAQ).
 
 ---
-[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [Configuration](Configuration)
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*

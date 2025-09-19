@@ -46,4 +46,4 @@ python paleae.py -f jsonl --include "^src/core/" -o large_repo_core.jsonl
 ```
 
 ---
-[Home](Home) | [Getting Started](Getting-Started) | [Configuration](Configuration) | [API Reference](API-Reference)
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*

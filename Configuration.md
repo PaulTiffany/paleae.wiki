@@ -114,4 +114,4 @@ graph TD
 5.  **`--include` / Profile Patterns**: Finally, if `--include` patterns are provided, only files that have survived the exclusion steps *and* match an include pattern are kept. If no `--include` patterns are given, the active profile's include rules are used instead.
 
 ---
-[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [API Reference](API-Reference)
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*

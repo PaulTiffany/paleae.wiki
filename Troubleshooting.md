@@ -36,4 +36,4 @@ If Paleae crashes on a large repository, you are likely running out of RAM.
 - **Check the syntax**: `.paleaeignore` uses **glob** patterns (like `.gitignore`), not regex. This is a common mistake. See the [Configuration](Configuration) guide for examples.
 
 ---
-[Home](Home) | [Getting Started](Getting-Started) | [Usage Guide](Usage-Guide) | [Configuration](Configuration)
+*Paleae is a Python tool for creating clean codebase snapshots for LLM context, analysis, and reporting.*
