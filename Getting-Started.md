@@ -6,27 +6,15 @@ This guide covers the simple steps to download and run Paleae on your system. Be
 
 ```mermaid
 graph LR
-    A["<b>Start</b><br>Project Dir"] --> B["<b>Step 1</b><br>Download Script"];
-    B --> C["<b>Step 2</b><br>Run Paleae"];
-    C --> D["<b>Step 3</b><br>Get Snapshot"];
-
-    subgraph Legend
-        direction LR
-        L1(Script: `paleae.py`)
-        L2(Command: `python3 paleae.py`)
-        L3(Output: `repo_snapshot.json`)
-    end
-
-    style L1 fill:#fff,stroke:#333,stroke-dasharray: 5 5
-    style L2 fill:#fff,stroke:#333,stroke-dasharray: 5 5
-    style L3 fill:#fff,stroke:#333,stroke-dasharray: 5 5
+    A["<b>Step 1</b><br>Download Script"] --> B["<b>Step 2</b><br>Run Paleae"];
+    B --> C["<b>Step 3</b><br>Get Snapshot"];
 ```
 
 ---
 
 ## 1. Download the Script
 
-You can download `paleae.py` directly from your terminal.
+You can download the `paleae.py` script using the command line tools below, or **[download it directly from GitHub](https://raw.githubusercontent.com/PaulTiffany/paleae/main/paleae.py)**.
 
 ### macOS / Linux
 ```bash
