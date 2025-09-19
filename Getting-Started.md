@@ -14,7 +14,7 @@ graph LR
 
 ## 1. Download the Script
 
-You can download the `paleae.py` script using the command line tools below, or **[download it directly from GitHub](https://raw.githubusercontent.com/PaulTiffany/paleae/main/paleae.py)**.
+You can download the `paleae.py` script using the command line tools below. To download it in your browser, **right-click this link and select "Save As..."**: [paleae.py](https://raw.githubusercontent.com/PaulTiffany/paleae/main/paleae.py)
 
 ### macOS / Linux
 ```bash
